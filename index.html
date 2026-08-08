@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darus Sunan - Islamic Essentials & Gift Sets</title>
+  <style>
+    /* Global Styles & Variables */
+    :root {
+      --primary-green: #083826;
+      --dark-green: #05261a;
+      --gold: #c8a251;
+      --light-gold: #e5cd8d;
+      --bg-white: #ffffff;
+      --card-bg: #f4f5f6;
+      --text-dark: #1a1a1a;
+      --text-muted: #666666;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background-color: var(--dark-green);
+      color: #e0e0e0;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* Main Header */
+    .site-header {
+      background-color: var(--bg-white);
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo img {
+      height: 110px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Search Bar */
+    .search-container {
+      flex: 1;
+      max-width: 550px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 45px 10px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 25px;
+      font-size: 0.95rem;
+      outline: none;
+      color: #333;
+    }
+
+    .search-input::placeholder {
+      color: #aaa;
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gold);
+    }
+
+    /* Header Icons */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .action-icon {
+      position: relative;
+      color: #444;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background-color: var(--gold);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: bold;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Navigation Bar */
+    .main-nav {
+      background-color: var(--primary-green);
+      display: flex;
+      justify-content: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 12px 24px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-links li.active a {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-links li a:hover {
+      color: var(--gold);
+    }
+
+    /* Main Showcase Section */
+    .hero-section {
+      background-color: var(--primary-green);
+      color: #ffffff;
+      padding: 40px 5% 60px;
+      text-align: center;
+      min-height: 500px;
+    }
+
+    .hero-headline {
+      font-family: "Georgia", serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      max-width: 850px;
+      margin: 0 auto 35px;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+    }
+
+    /* Product Showcase Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      text-align: left;
+      background-color: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .product-card.hidden {
+      display: none !important;
+    }
+
+    .product-image-container {
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .product-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .product-subtext {
+      font-size: 0.8rem;
+      color: #b0c4bd;
+      margin-bottom: 6px;
+      min-height: 1.2em;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--light-gold);
+    }
+
+    /* Features Section */
+    .features-section {
+      background-color: var(--bg-white);
+      padding: 60px 5%;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 35px 25px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 15px;
+      fill: var(--gold);
+    }
+
+    .feature-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-green);
+      color: #ffffff;
+      padding: 50px 5% 40px;
+    }
+
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 180px;
+    }
+
+    .footer-brand img {
+      height: 100px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(1.1);
+    }
+
+    .footer-links-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      flex: 1;
+      justify-content: space-around;
+    }
+
+    .footer-column h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-column ul li a {
+      color: #b0c4bd;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #ffffff;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .site-header {
+        flex-direction: column;
+      }
+      .brand-logo img {
+        height: 90px;
+      }
+      .search-container {
+        width: 100%;
+        margin: 10px 0;
+      }
+      .hero-headline {
+        font-size: 1.6rem;
+      }
+      .footer-links-group {
+        gap: 30px;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Islamic Essentials & Gift Sets Collection — Nationwide Delivery 🇦🇺
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand-logo">
+      <a href="#">
+        <img src="20251221_111644_IMG_7770.png" alt="Darus Sunan">
+      </a>
+    </div>
+
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search Gift Sets, Caps, Tasbih..."> 
+      <button class="search-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <div class="action-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span class="badge">1</span>
+      </div>
+      <div class="action-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="badge">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation with Filter Attributes -->
+  <nav class="main-nav">
+    <ul class="nav-links">
+      <li class="active"><a data-filter="featured">Home</a></li>
+      <li><a data-filter="caps">Caps</a></li>
+      <li><a data-filter="gift-sets">Gift Sets</a></li>
+      <li><a data-filter="essentials">Essentials</a></li>
+      
+    </ul>
+  </nav>
+
+  <!-- Hero & Product Section -->
+  <section class="hero-section">
+    <h1 class="hero-headline" id="section-title">
+      Featured Products 
+    </h1>
+
+    <div class="product-grid" id="product-grid">
+
+      <!-- Item 1: Featured + Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="true">
+        <div class="product-image-container">
+          <img src="pic1-tasbih-set.jpg" alt="Tasbih Set" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Tasbih+Set'">
+        </div>
+        <h3 class="product-title">Tasbih Set</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$15 AUD</p>
+      </div>
+
+      <!-- Item 2: Featured + Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="true">
+        <div class="product-image-container">
+          <img src="pic2-turquoise-quran-box.jpg" alt="Turquoise Quran Gift Set" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Turquoise+Quran+Box'">
+        </div>
+        <h3 class="product-title">Turquoise Quran Gift Set</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$150 AUD</p>
+      </div>
+
+      <!-- Item 3: Featured + Essentials -->
+      <div class="product-card" data-category="essentials" data-featured="true">
+        <div class="product-image-container">
+          <img src="pic3-miswak-carton.jpg" alt="Al-Harmain Miswak Carton" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Miswak+Carton'">
+        </div>
+        <h3 class="product-title">Al-Haramain Miswak</h3>
+        <p class="product-subtext">$3 each or $165 for a box of 60</p>
+        <p class="product-price">$3 AUD</p>
+      </div>
+
+      <!-- Item 4: Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic4-gift-pack.jpg" alt="Gift Pack with Silver Tasbih" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Gift+Pack'">
+        </div>
+        <h3 class="product-title">Essential Gift Pack</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$15 AUD</p>
+      </div>
+
+      <!-- Item 5: Caps -->
+      <div class="product-card" data-category="caps" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic5-grey-rigid-caps.jpg" alt="Grey Rigid Caps" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Grey+Rigid+Caps'">
+        </div>
+        <h3 class="product-title">Grey Rigid Caps</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$15 AUD</p>
+      </div>
+
+      <!-- Item 6: Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic6-red-gold-quran-set.jpg" alt="Red/Gold Quran Set" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Red/Gold+Quran+Set'">
+        </div>
+        <h3 class="product-title">Red/Gold Quran Set</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$65 AUD</p>
+      </div>
+
+      <!-- Item 7: Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic7-brown-velvet-quran-set.jpg" alt="Brown Velvet Quran Set" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Brown+Velvet+Quran+Set'">
+        </div>
+        <h3 class="product-title">Brown Velvet Quran Set</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$65 AUD</p>
+      </div>
+
+      <!-- Item 8: Featured + Caps -->
+      <div class="product-card" data-category="caps" data-featured="true">
+        <div class="product-image-container">
+          <img src="pic8-bulk-white-caps-grid.jpg" alt="Bulk White Caps Grid" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Bulk+White+Caps'">
+        </div>
+        <h3 class="product-title">White Jali Caps</h3>
+        <p class="product-subtext">$5 each or $50 for 12</p>
+        <p class="product-price">$5 AUD</p>
+      </div>
+
+      <!-- Item 9: Caps -->
+      <div class="product-card" data-category="caps" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic9-plain-white-caps.jpg" alt="Plain White Caps" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Plain+White+Caps'">
+        </div>
+        <h3 class="product-title">Plain White Caps</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$10 AUD</p>
+      </div>
+
+      <!-- Item 10: Caps -->
+      <div class="product-card" data-category="caps" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic10-textured-white-caps.jpg" alt="Textured White Caps" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Textured+White+Caps'">
+        </div>
+        <h3 class="product-title">Textured White Caps</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$10 AUD</p>
+      </div>
+
+      <!-- Item 11: Featured + Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="true">
+        <div class="product-image-container">
+          <img src="pic11-kaaba-box.jpg" alt="Kaaba Box" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Kaaba+Box'">
+        </div>
+        <h3 class="product-title">Kaaba Box Quran Set</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$150 AUD</p>
+      </div>
+
+      <!-- Item 12: Caps -->
+      <div class="product-card" data-category="caps" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic12-chevron-caps.jpg" alt="Chevron Caps" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Chevron+Caps'">
+        </div>
+        <h3 class="product-title">Chevron Caps</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$15 AUD</p>
+      </div>
+
+      <!-- Item 13: Caps -->
+      <div class="product-card" data-category="caps" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic13-yesil-kubbe-caps-box.jpg" alt="Yesil Kubbe Caps Box" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Yesil+Kubbe+Caps+Box'">
+        </div>
+        <h3 class="product-title">Yesil Kubbe Caps</h3>
+        <p class="product-subtext">$10 each or $100 for 12</p>
+        <p class="product-price">$10 AUD</p>
+      </div>
+
+      <!-- Item 14: Gift Set -->
+      <div class="product-card" data-category="gift-sets" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic14-quran-gift-box.jpg" alt="Quran Gift Box" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Quran+Gift+Box'">
+        </div>
+        <h3 class="product-title">Quran Gift Box</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$80 AUD</p>
+      </div>
+
+      <!-- Item 15: Caps -->
+      <div class="product-card" data-category="caps" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic15-diamond-caps.jpg" alt="Diamond Caps" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Diamond+Caps'">
+        </div>
+        <h3 class="product-title">Diamond Caps</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$10 AUD</p>
+      </div>
+
+      <!-- Item 16: Essentials -->
+      <div class="product-card" data-category="essentials" data-featured="true">
+        <div class="product-image-container">
+          <img src="pic16-zikr-ring.jpg" alt="Zikr Ring" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Zikr+Ring'">
+        </div>
+        <h3 class="product-title">iQibla Zikr Ring</h3>
+        <p class="product-subtext"></p>
+        <p class="product-price">$30 AUD</p>
+      </div>
+
+      <!-- Item 17: Essentials (New Item) -->
+      <div class="product-card" data-category="essentials" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic17-black-seed-oil.jpg" alt="Black Seed Oil" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Black+Seed+Oil'">
+        </div>
+        <h3 class="product-title">Premium Black Seed Oil</h3>
+        <p class="product-subtext">Cold pressed 100ml bottle</p>
+        <p class="product-price">$25 AUD</p>
+      </div>
+
+      <!-- Item 18: Essentials (New Item) -->
+      <div class="product-card" data-category="essentials" data-featured="false">
+        <div class="product-image-container">
+          <img src="pic18-black-seed-lozenges.jpg" alt="Black Seed Lozenges" onerror="this.src='https://via.placeholder.com/300x300/ffffff/083826?text=Black+Seed+Lozenges'">
+        </div>
+        <h3 class="product-title">Black Seed Lozenges</h3>
+        <p class="product-subtext">Soothing herbal pack</p>
+        <p class="product-price">$20 AUD</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <h3 class="feature-title">Curated Gift Sets</h3>
+        <p class="feature-desc">Wide assortment of curated gift boxes, Quran cases, and prayer accessories tailored for special occasions.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        </svg>
+        <h3 class="feature-title">Cheapest Rates</h3>
+        <p class="feature-desc">Discounted pricing across bulk cap boxes, Miswak cartons, and premium gift sets.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24">
+          <path d="M20 6h-3.17L15 4H9L7.17 6H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 3c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5z"/>
+        </svg>
+        <h3 class="feature-title">Nationwide Delivery</h3>
+        <p class="feature-desc">Fast, secure packaging and guaranteed delivery for both single items and bulk box orders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#">
+          <img src="20251221_111644_IMG_7770.png" alt="Darus Sunan">
+        </a>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-column">
+          <h4>Home</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamic Filtering Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const navLinks = document.querySelectorAll(".nav-links a[data-filter]");
+      const productCards = document.querySelectorAll(".product-card");
+      const sectionTitle = document.getElementById("section-title");
+
+      const categoryTitles = {
+        "featured": "Featured Products",
+        "caps": "Caps",
+        "gift-sets": "Gift Sets",
+        "essentials": "Essentials",
+      };
+
+      function filterGrid(filterKey) {
+        productCards.forEach(card => {
+          const cardCategory = card.getAttribute("data-category");
+          const isFeatured = card.getAttribute("data-featured") === "true";
+
+          if (filterKey === "featured") {
+            if (isFeatured) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          } else if (filterKey === "all") {
+            card.classList.remove("hidden");
+          } else {
+            if (cardCategory === filterKey) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          }
+        });
+
+        if (categoryTitles[filterKey]) {
+          sectionTitle.textContent = categoryTitles[filterKey];
+        }
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          navLinks.forEach(item => item.parentElement.classList.remove("active"));
+          this.parentElement.classList.add("active");
+
+          const filterKey = this.getAttribute("data-filter");
+          filterGrid(filterKey);
+        });
+      });
+
+      // Default view on load
+      filterGrid("featured");
+    });
+  </script>
+
+</body>
+</html>
